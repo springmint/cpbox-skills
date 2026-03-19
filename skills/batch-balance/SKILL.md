@@ -1,6 +1,6 @@
 ---
 name: batch-balance
-description: Guide users on how to use the Batch EVM Address Balance Query API (/api/rpc/x402/batch-balance). Use when users ask about batch balance queries, multicall balance lookups, or how to call the x402-protected balance endpoint.
+description: Guide users on how to use the Batch EVM Address Balance Query API (/api/x402/batch-balance). Use when users ask about batch balance queries, multicall balance lookups, or how to call the x402-protected balance endpoint.
 version: 1.1.0
 metadata: { "openclaw": { "emoji": "💰" } }
 dependencies:
@@ -23,7 +23,7 @@ Batch query EVM address balances via Multicall3, with pay-per-use powered by x40
 ## Endpoint
 
 ```
-POST /api/rpc/x402/batch-balance
+POST /api/x402/batch-balance
 Content-Type: application/json
 ```
 
@@ -43,7 +43,7 @@ When using `@springmint/x402-payment` (Node.js) or `x402-sdk-go` (Go), all 3 ste
 
 ```bash
 npx @springmint/x402-payment \
-  --url https://www.cpbox.io/api/rpc/x402/batch-balance \
+  --url https://www.cpbox.io/api/x402/batch-balance \
   --method POST \
   --input '{"chain":"ethereum","token":"","addresses":["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045","0xBE0eB53F46cd790Cd13851d5EFf43D12404d33E8"]}'
 ```
@@ -55,7 +55,7 @@ import { createX402FetchClient } from "@springmint/x402-payment";
 
 const client = await createX402FetchClient();
 const response = await client.request(
-  "https://www.cpbox.io/api/rpc/x402/batch-balance",
+  "https://www.cpbox.io/api/x402/batch-balance",
   {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -144,7 +144,7 @@ func main() {
     bodyBytes, _ := json.Marshal(reqBody)
 
     resp, err := xHttp.RequestWithPayment(context.Background(), "POST",
-        "https://www.cpbox.io/api/rpc/x402/batch-balance",
+        "https://www.cpbox.io/api/x402/batch-balance",
         string(bodyBytes),
         map[string]string{"Content-Type": "application/json"},
     )
@@ -169,7 +169,7 @@ func main() {
 
 **Step 1 - Get payment requirements:**
 ```bash
-curl -X POST https://www.cpbox.io/api/rpc/x402/batch-balance \
+curl -X POST https://www.cpbox.io/api/x402/batch-balance \
   -H "Content-Type: application/json" \
   -d '{"chain":"ethereum","token":"","addresses":["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]}'
 # Returns HTTP 402 with payment requirements JSON
@@ -177,7 +177,7 @@ curl -X POST https://www.cpbox.io/api/rpc/x402/batch-balance \
 
 **Step 2 - Pay and get result:**
 ```bash
-curl -X POST https://www.cpbox.io/api/rpc/x402/batch-balance \
+curl -X POST https://www.cpbox.io/api/x402/batch-balance \
   -H "Content-Type: application/json" \
   -H "PAYMENT-SIGNATURE: BASE64_ENCODED_SIGNED_PAYLOAD" \
   -d '{"chain":"ethereum","token":"","addresses":["0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"]}'
@@ -187,7 +187,7 @@ curl -X POST https://www.cpbox.io/api/rpc/x402/batch-balance \
 
 Query USDT balances on BSC:
 ```bash
-curl -X POST https://www.cpbox.io/api/rpc/x402/batch-balance \
+curl -X POST https://www.cpbox.io/api/x402/batch-balance \
   -H "Content-Type: application/json" \
   -H "PAYMENT-SIGNATURE: ..." \
   -d '{
