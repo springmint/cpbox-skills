@@ -2,6 +2,8 @@
 
 This file enables AI agents to discover and use **x402 pay-per-use** search proxy skills exposed by cpbox.
 
+> **Security**: Documentation only — no executable code or credentials. See [SECURITY.md](SECURITY.md).
+
 These skills call cpbox endpoints under:
 
 - `https://www.cpbox.io/api/x402/*`

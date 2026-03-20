@@ -1,13 +1,16 @@
 ---
 name: images-search
 description: USE FOR image search. Returns images with title, source URL, thumbnail. Supports SafeSearch filter. Up to 200 results.
+version: 1.0.0
 ---
 
 # Images Search
 
 Paid Images Search proxy via **x402 pay-per-use** (HTTP 402).
 
-> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](../../README.md#prerequisites) before first use.
+> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](https://github.com/springmint/cpbox-skills#prerequisites) before first use.
+>
+> **Security**: Documentation only — no executable code or credentials. Wallet/keys stay on your machine; never stored here.
 
 ## Service URLs
 

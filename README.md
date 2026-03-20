@@ -4,6 +4,8 @@
 
 AI Agent skills for cpbox services. Pay-per-use APIs powered by the x402 protocol.
 
+> **Security note**: This repo contains documentation only — no executable code or credentials. See [SECURITY.md](SECURITY.md) for trust and scanner-related details.
+
 ---
 
 ## Available Skills
@@ -24,6 +26,17 @@ AI Agent skills for cpbox services. Pay-per-use APIs powered by the x402 protoco
 
 > Note: the agent discovery manifest is in [`AGENTS.md`](AGENTS.md).
 
+## Documentation
+
+| Doc | Description |
+|-----|-------------|
+| [Rate Limiting & Security](docs/RATE_LIMITING.md) | Rate limits, credential protection, abuse prevention |
+| [SafeSearch defaults](docs/SAFESEARCH.md) | Why news/images/videos have different defaults |
+| [Sandbox / Test environment](docs/SANDBOX.md) | Testing without production costs |
+| [OpenAPI spec](openapi.yaml) | Machine-readable API specification |
+| [Security & Trust](SECURITY.md) | Scanner-friendly explanation; no hardcoded credentials |
+| [Contributing](CONTRIBUTING.md) | How to add skills, PR/Issue templates |
+
 ## Prerequisites
 
 All skills in this repository use the [x402 payment protocol](https://x402.org). Complete the following setup **once** before using any skill.
@@ -36,11 +49,11 @@ npm install @springmint/x402-payment
 
 ### 2. Configure Wallet
 
-The x402-payment SDK looks for private keys in this order:
+The x402-payment SDK reads **your** wallet config (never stored in this repo). Supported sources:
 
 | Priority | Method | Example |
 |----------|--------|---------|
-| 1 | Environment variable | `export EVM_PRIVATE_KEY=your_key` |
+| 1 | Environment variable | `EVM_PRIVATE_KEY` or `TRON_PRIVATE_KEY` |
 | 2 | Project config file | `./x402-config.json` |
 | 3 | User config file | `~/.x402-config.json` |
 | 4 | mcporter config | `~/.mcporter/mcporter.json` |
@@ -48,21 +61,13 @@ The x402-payment SDK looks for private keys in this order:
 **Environment variable** (quickest):
 ```bash
 # For EVM chains (BSC, Ethereum, Base, etc.)
-export EVM_PRIVATE_KEY=your_private_key_hex
+export EVM_PRIVATE_KEY=<your_hex>
 
 # For TRON
-export TRON_PRIVATE_KEY=your_private_key_hex
+export TRON_PRIVATE_KEY=<your_hex>
 ```
 
-**Config file** (persistent):
-```json
-// x402-config.json
-{
-  "evm_private_key": "your_evm_key",
-  "tron_private_key": "your_tron_key",
-  "tron_grid_api_key": "your_trongrid_key"
-}
-```
+**Config file** (persistent): use keys `evm_private_key`, `tron_private_key` in `x402-config.json`. See [x402-payment docs](https://github.com/springmint/x402-payment#wallet-configuration).
 
 For full configuration details, see the [x402-payment documentation](https://github.com/springmint/x402-payment#wallet-configuration).
 

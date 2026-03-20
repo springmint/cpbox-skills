@@ -11,7 +11,9 @@ dependencies:
 
 Batch query EVM address balances via Multicall3, with pay-per-use powered by x402 protocol.
 
-> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](../README.md#prerequisites) before first use.
+> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](https://github.com/springmint/cpbox-skills#prerequisites) before first use.
+>
+> **Security**: Documentation only — no executable code or credentials. Wallet/keys stay on your machine; never stored here.
 
 ## Service URLs
 
@@ -116,11 +118,11 @@ JSON with `data` array:
 package main
 
 import (
-    "bytes"
     "context"
     "encoding/json"
     "fmt"
     "net/http"
+    "os"
 
     x402 "github.com/springmint/x402-sdk-go"
     "github.com/springmint/x402-sdk-go/mechanisms"
@@ -128,7 +130,11 @@ import (
 )
 
 func main() {
-    signer := signers.NewEvmClientSigner("YOUR_PRIVATE_KEY_HEX")
+    key := os.Getenv("EVM_PRIVATE_KEY")
+    if key == "" {
+        panic("EVM_PRIVATE_KEY not set")
+    }
+    signer := signers.NewEvmClientSigner(key)
     xClient := x402.NewX402Client()
     xClient.Register("eip155:*", &mechanisms.Permit402EvmClientMechanism{Signer: signer})
     xHttp := x402.NewX402HTTPClient(http.DefaultClient, xClient)
