@@ -1,13 +1,16 @@
 ---
 name: news-search
 description: USE FOR news search. Returns news articles with title, URL, description, age, thumbnail. Supports freshness and date range filtering, SafeSearch filter and Goggles for custom ranking.
+version: 1.0.0
 ---
 
 # News Search
 
 Paid News Search proxy via **x402 pay-per-use** (HTTP 402).
 
-> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](../../README.md#prerequisites) before first use.
+> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](https://github.com/springmint/cpbox-skills#prerequisites) before first use.
+>
+> **Security**: Documentation only — no executable code or credentials. Wallet/keys stay on your machine; never stored here.
 
 ## Service URLs
 

@@ -1,13 +1,16 @@
 ---
 name: videos-search
 description: USE FOR video search. Returns videos with title, URL, thumbnail, duration, view count, creator. Supports freshness filters, SafeSearch, pagination.
+version: 1.0.0
 ---
 
 # Videos Search
 
 Paid Videos Search proxy via **x402 pay-per-use** (HTTP 402).
 
-> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](../../README.md#prerequisites) before first use.
+> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](https://github.com/springmint/cpbox-skills#prerequisites) before first use.
+>
+> **Security**: Documentation only — no executable code or credentials. Wallet/keys stay on your machine; never stored here.
 
 ## Service URLs
 

@@ -1,18 +1,21 @@
 ---
 name: local-descriptions
 description: USE FOR getting AI-generated POI text descriptions. Requires POI IDs obtained from web-search (with result_filter=locations). Returns markdown descriptions grounded in web search context. Max 20 IDs per request.
+version: 1.0.0
 ---
 
 # Local Descriptions (Search API)
 
 Paid Local Descriptions proxy via **x402 pay-per-use** (HTTP 402).
->
-> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](../../README.md#prerequisites) before first use.
+
+> **Prerequisites**: This skill requires x402-payment. Complete the [setup steps](https://github.com/springmint/cpbox-skills#prerequisites) before first use.
 >
 > **Two-step flow**: This endpoint requires POI IDs from a prior web search.
 >
 > 1. Call `web-search` with `result_filter=locations` to get POI IDs from `locations.results[].id`
 > 2. Pass those IDs to this endpoint to get AI-generated descriptions
+>
+> **Security**: Documentation only — no executable code or credentials. Wallet/keys stay on your machine; never stored here.
 
 ## Service URLs
 
@@ -54,6 +57,15 @@ curl -s "https://www.cpbox.io/api/x402/local-descriptions" \
 ```
 
 **Note**: POI IDs are opaque strings returned in web search `locations.results[].id`. They are valid for approximately 8 hours. The example IDs above are for illustration — fetch fresh IDs via `web-search` with `result_filter=locations`.
+
+### POI ID Cache & Invalidation
+
+| Aspect | Policy |
+|--------|--------|
+| **TTL** | POI IDs are valid for approximately 8 hours from issuance. |
+| **Invalidation** | IDs cannot be refreshed or extended. After expiry, use `web-search` with `result_filter=locations` to obtain new IDs. |
+| **Caching** | You may cache description text locally for display; do not cache IDs beyond 8 hours for reuse in `local-pois` or `local-descriptions`. |
+| **Expired ID** | Requests with expired IDs return empty or error results. Re-run the web search to get fresh IDs. |
 
 ## Using with x402-payment
 

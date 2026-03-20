@@ -1,0 +1,211 @@
+openapi: 3.0.3
+info:
+  title: cpbox x402 API
+  description: |
+    Pay-per-use API proxy for cpbox services. All endpoints use HTTP 402 Payment Required
+    and the x402 protocol. See [README](README.md#prerequisites) for setup.
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://www.cpbox.io
+    description: Production API
+
+security:
+  - x402Payment: []
+
+paths:
+  /api/x402/web-search:
+    get:
+      summary: Web Search
+      description: Primary search endpoint. Returns ranked results with snippets, URLs, thumbnails.
+      operationId: webSearch
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+        - name: count
+          in: query
+          schema: { type: integer, default: 20 }
+        - name: safesearch
+          in: query
+          schema: { type: string, enum: [off, moderate, strict], default: moderate }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+  /api/x402/web-search/post:
+    post:
+      summary: Web Search (POST)
+      operationId: webSearchPost
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [q]
+              properties:
+                q: { type: string }
+                count: { type: integer, default: 20 }
+                safesearch: { type: string, enum: [off, moderate, strict], default: moderate }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/batch-balance:
+    post:
+      summary: Batch EVM Address Balance Query
+      description: Query balances via Multicall3. Max 10,000 addresses per request.
+      operationId: batchBalance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [chain, addresses]
+              properties:
+                chain: { type: string, example: ethereum }
+                token: { type: string, description: ERC-20 address; empty = native }
+                addresses:
+                  type: array
+                  items: { type: string, pattern: '^0x[a-fA-F0-9]{40}$' }
+                  maxItems: 10000
+      responses:
+        '200': { description: OK }
+        '400': { description: Bad request }
+        '402': { description: Payment required }
+
+  /api/x402/news-search:
+    get:
+      summary: News Search
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+        - name: safesearch
+          in: query
+          schema: { type: string, enum: [off, moderate, strict], default: strict }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/videos-search:
+    get:
+      summary: Video Search
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+        - name: safesearch
+          in: query
+          schema: { type: string, enum: [off, moderate, strict], default: moderate }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/images-search:
+    get:
+      summary: Image Search
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+        - name: safesearch
+          in: query
+          schema: { type: string, enum: [off, strict], default: strict }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/local-pois:
+    get:
+      summary: Local POI Details
+      description: Requires POI IDs from web-search with result_filter=locations. IDs expire ~8h.
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          schema: { type: array, items: { type: string } }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/local-descriptions:
+    get:
+      summary: AI-generated POI Descriptions
+      description: Requires POI IDs from web-search. IDs expire ~8h.
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          schema: { type: array, items: { type: string } }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/llm-context:
+    get:
+      summary: LLM Context (RAG)
+      description: Extracted web content for LLM grounding.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/answers:
+    post:
+      summary: AI Answers
+      description: OpenAI-compatible /chat/completions for AI-grounded answers.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                messages: { type: array }
+                enable_research: { type: boolean }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/suggest:
+    get:
+      summary: Query Suggestions / Autocomplete
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+  /api/x402/spellcheck:
+    get:
+      summary: Spell Correction
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+        '402': { description: Payment required }
+
+components:
+  securitySchemes:
+    x402Payment:
+      type: apiKey
+      in: header
+      name: PAYMENT-SIGNATURE
+      description: EIP-712 signed payment payload. First request returns 402 with requirements; sign and retry with this header. Use @springmint/x402-payment or x402-sdk-go for automatic handling.
